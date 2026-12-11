@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hiệp PS - PS4 Jailbreak Host (9.00 – 14.02)</title>
+<title>Hiệp PS // PS4 Cyberpunk Host (9.00 – 14.02)</title>
 
 <style>
   * {
@@ -14,9 +14,9 @@
     margin: 0;
     padding: 0;
     min-height: 100vh;
-    background: #eef3f9;
-    color: #0f172a;
-    font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #06080f;
+    color: #e6f1ff;
+    font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   }
 
   body {
@@ -24,52 +24,94 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 14px 20px;
+    padding: 12px 18px;
+    background-image: linear-gradient(180deg, #090d18 0%, #05070c 100%);
   }
 
-  .host-shell {
+  /* ================= CYBERPUNK HUD SHELL (ZERO BLUR / ZERO ANIMATION) ================= */
+  .cyber-hud {
+    position: relative;
     width: 100%;
-    max-width: 960px;
-    background: #ffffff;
-    border: 1px solid #d5e0ee;
-    border-top: 5px solid #0057c8;
-    border-radius: 16px;
-    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-    padding: 20px 28px 16px;
+    max-width: 980px;
+    background: #0b101b;
+    border: 2px solid #17324d;
+    border-top: 4px solid #00f0ff;
+    border-bottom: 4px solid #ff2a85;
+    padding: 14px 24px 14px;
     text-align: center;
+  }
+
+  /* Corner HUD brackets */
+  .corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+  }
+  .c-tl { top: -2px; left: -2px; border-top: 3px solid #fcee0a; border-left: 3px solid #fcee0a; }
+  .c-tr { top: -2px; right: -2px; border-top: 3px solid #fcee0a; border-right: 3px solid #fcee0a; }
+  .c-bl { bottom: -2px; left: -2px; border-bottom: 3px solid #00f0ff; border-left: 3px solid #00f0ff; }
+  .c-br { bottom: -2px; right: -2px; border-bottom: 3px solid #00f0ff; border-right: 3px solid #00f0ff; }
+
+  /* Top telemetry strip */
+  .hud-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #18283e;
+    font: 700 12px/1.2 monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5eead4;
+  }
+
+  .hud-strip .hot {
+    color: #fcee0a;
   }
 
   /* ================= HEADER ================= */
   #Header {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
   .brand-tag {
     display: inline-block;
-    padding: 3px 12px;
+    padding: 3px 14px;
     margin-bottom: 6px;
-    border-radius: 999px;
-    background: #e6f0ff;
-    color: #0047a8;
-    border: 1px solid #bfd7ff;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    background: #fcee0a;
+    color: #06080f;
+    font: 800 13px/1.3 monospace;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+    border-left: 4px solid #ff2a85;
+    border-right: 4px solid #00f0ff;
   }
 
   #Header h1 {
     margin: 0;
     font-size: 32px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: #0f172a;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  #Header h1 span {
+    color: #00f0ff;
   }
 
   #Header p {
     margin: 4px 0 0;
-    font-size: 16px;
-    color: #475569;
+    font-size: 15px;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+
+  #Header p strong {
+    color: #fcee0a;
   }
 
   /* ================= FIRMWARE BAR ================= */
@@ -78,200 +120,222 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    margin: 0 -6px 14px;
+    margin: 0 -6px 10px;
   }
 
   .pill {
     margin: 4px 6px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    color: #1e293b;
-    font-size: 15px;
-    font-weight: 600;
+    padding: 5px 14px;
+    background: #0f1726;
+    border: 1px solid #1e3a5f;
+    border-left: 4px solid #00f0ff;
+    color: #bae6fd;
+    font: 700 14px/1.3 monospace;
+    letter-spacing: 0.03em;
   }
 
   .pill.ok {
-    background: #ecfdf5;
-    border-color: #6ee7b7;
-    color: #065f46;
+    background: #072219;
+    border-color: #10b981;
+    border-left-color: #00ff9d;
+    color: #a7f3d0;
   }
 
   .pill.bad {
-    background: #fef2f2;
-    border-color: #fca5a5;
-    color: #991b1b;
+    background: #250b15;
+    border-color: #e11d48;
+    border-left-color: #ff2a85;
+    color: #fecdd3;
   }
 
-  /* ================= MAIN STATUS ================= */
+  /* ================= MAIN STATUS TERMINAL ================= */
   #main-content {
     width: 100%;
   }
 
   #msgs {
     width: 100%;
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 800;
     line-height: 1.3;
-    padding: 16px 20px;
-    border-radius: 12px;
-    background: #f8fafc;
-    border: 2px solid #cbd5e1;
-    color: #0f172a;
-    margin-bottom: 10px;
+    padding: 14px 18px;
+    background: #10192b;
+    border: 1px solid #1e3a5f;
+    border-left: 6px solid #00f0ff;
+    color: #f8fafc;
+    margin-bottom: 8px;
   }
 
   #msgs.ok {
-    background: #ecfdf5;
+    background: #072219;
     border-color: #10b981;
-    color: #065f46;
+    border-left-color: #00ff9d;
+    color: #a7f3d0;
   }
 
   #msgs.bad {
-    background: #fef2f2;
-    border-color: #ef4444;
-    color: #991b1b;
+    background: #250b15;
+    border-color: #e11d48;
+    border-left-color: #ff2a85;
+    color: #fecdd3;
   }
 
   #liveLog {
     width: 100%;
-    padding: 10px 14px;
-    border-radius: 10px;
-    background: #f1f5f9;
-    border: 1px solid #dbe4f0;
-    font: 15px/1.4 monospace;
-    color: #0369a1;
+    padding: 9px 14px;
+    background: #05080f;
+    border: 1px solid #172740;
+    border-left: 4px solid #fcee0a;
+    font: 14px/1.35 monospace;
+    color: #38bdf8;
+    text-align: left;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
-  /* ================= 3-STEP TV GUIDE ================= */
+  /* ================= 3-STEP CYBER MODULES ================= */
   .guide-title {
-    margin: 0 0 10px;
-    font-size: 15px;
-    font-weight: 700;
-    color: #334155;
+    margin: 0 0 8px;
+    font: 700 13px/1.2 monospace;
+    color: #00f0ff;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.1em;
   }
 
   .steps-row {
     display: flex;
     flex-wrap: wrap;
-    margin: 0 -8px 10px;
+    margin: 0 -6px 8px;
     text-align: left;
   }
 
   .step-col {
     width: 33.3333%;
-    padding: 0 8px;
-    margin-bottom: 8px;
+    padding: 0 6px;
+    margin-bottom: 6px;
   }
 
   .step-card {
     height: 100%;
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    padding: 10px 12px;
+    background: #0f1625;
+    border: 1px solid #1d2f4a;
+    border-top: 3px solid #00f0ff;
+  }
+
+  .step-col.s2 .step-card {
+    border-top-color: #ff2a85;
+  }
+
+  .step-col.s3 .step-card {
+    border-top-color: #fcee0a;
   }
 
   .step-num {
     display: inline-block;
     margin-bottom: 4px;
-    padding: 2px 10px;
-    border-radius: 6px;
-    background: #0057c8;
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 700;
+    padding: 1px 8px;
+    background: #132842;
+    color: #00f0ff;
+    font: 700 11px/1.4 monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .step-col.s2 .step-num {
+    background: #331024;
+    color: #ff66a8;
+  }
+
+  .step-col.s3 .step-num {
+    background: #2f2a06;
+    color: #fcee0a;
   }
 
   .step-card h3 {
-    margin: 0 0 4px;
-    font-size: 17px;
-    font-weight: 700;
-    color: #0f172a;
+    margin: 0 0 3px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
   }
 
   .step-card p {
     margin: 0;
-    font-size: 14px;
-    line-height: 1.4;
-    color: #475569;
+    font-size: 13.5px;
+    line-height: 1.38;
+    color: #94a3b8;
   }
 
-  /* ================= ACTION BUTTONS ================= */
+  /* ================= ACTION BUTTON ================= */
   .actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .btn {
     display: inline-block;
-    margin: 4px;
-    padding: 10px 22px;
-    border-radius: 10px;
-    border: 2px solid #0057c8;
-    background: #0057c8;
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 700;
+    margin: 3px;
+    padding: 9px 26px;
+    border: 0;
+    border-bottom: 3px solid #b5a800;
+    background: #fcee0a;
+    color: #06080f;
+    font: 800 15px/1.2 monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     cursor: pointer;
     text-decoration: none;
   }
 
   .btn:hover,
   .btn:focus {
-    outline: none;
-    background: #00439c;
-    border-color: #00439c;
-  }
-
-  .btn-secondary {
-    background: #ffffff;
-    color: #1e293b;
-    border-color: #cbd5e1;
-  }
-
-  .btn-secondary:hover,
-  .btn-secondary:focus {
-    background: #f1f5f9;
-    border-color: #94a3b8;
+    outline: 2px solid #00f0ff;
+    background: #fff44f;
   }
 
   /* ================= FOOTER ================= */
   footer {
-    margin-top: 4px;
-    padding-top: 12px;
-    border-top: 1px solid #e2e8f0;
-    font-size: 16px;
-    font-weight: 700;
-    color: #1e293b;
+    margin-top: 2px;
+    padding-top: 10px;
+    border-top: 1px solid #18283e;
+    font: 700 14px/1.3 monospace;
+    letter-spacing: 0.03em;
+    color: #cbd5e1;
   }
 
-  footer span {
-    color: #0057c8;
+  footer .phone {
+    color: #fcee0a;
+  }
+
+  footer .tag {
+    color: #00f0ff;
   }
 
   @media (max-width: 720px) {
-    .host-shell {
-      padding: 22px 18px;
+    .cyber-hud {
+      padding: 14px 14px;
+    }
+
+    .hud-strip {
+      justify-content: center;
+    }
+
+    .hud-strip span {
+      margin: 2px 6px;
     }
 
     #Header h1 {
-      font-size: 28px;
+      font-size: 24px;
     }
 
     #msgs {
-      font-size: 22px;
-      padding: 18px 16px;
+      font-size: 19px;
+      padding: 12px 14px;
     }
 
     .step-col {
@@ -282,55 +346,68 @@
 </head>
 <body>
 
-  <main class="host-shell">
+  <main class="cyber-hud">
+    <span class="corner c-tl"></span>
+    <span class="corner c-tr"></span>
+    <span class="corner c-bl"></span>
+    <span class="corner c-br"></span>
+
+    <div class="hud-strip">
+      <span>SYS // PS4-CYBER-HOST</span>
+      <span class="hot">HIỆP PS • 0982440044</span>
+      <span>GOLDHEN AUTO // 9.00–14.02</span>
+    </div>
+
     <header id="Header">
-      <div class="brand-tag">Hiệp PS • 0982440044</div>
-      <h1>Hiệp PS - PS4 Jailbreak Host</h1>
-      <p>Mua bán trao đổi PlayStation • Tự động kích hoạt GoldHEN (FW 9.00 – 14.02)</p>
+      <div class="brand-tag">HIỆP PS • 0982440044</div>
+      <h1>Hiệp PS <span>// PS4 Jailbreak</span></h1>
+      <p><strong>Mua bán trao đổi PlayStation</strong> • Tự động kích hoạt GoldHEN (FW 9.00 – 14.02)</p>
     </header>
 
     <div class="info-bar">
       <div id="fw-badge" class="pill">Đang kiểm tra thiết bị &amp; Firmware...</div>
-      <div class="pill">Hỗ trợ: FW 9.00 – 14.02</div>
+      <div class="pill">HỖ TRỢ: FW 9.00 – 14.02</div>
     </div>
 
     <section id="main-content">
       <div id="msgs" role="status" aria-live="polite">Đang khởi động WebKit...</div>
       <div id="liveLog">[+] Đang chuẩn bị môi trường...</div>
 
-      <h2 class="guide-title">Hướng dẫn sử dụng trên PS4</h2>
+      <h2 class="guide-title">// Quy trình kích hoạt trên PS4 //</h2>
       <div class="steps-row">
-        <div class="step-col">
+        <div class="step-col s1">
           <div class="step-card">
-            <span class="step-num">Bước 1</span>
+            <span class="step-num">STEP_01</span>
             <h3>Mở trình duyệt PS4</h3>
-            <p>Vào trình duyệt web trên PS4 và mở đúng đường dẫn host này.</p>
+            <p>Truy cập đúng địa chỉ host này bằng trình duyệt web trên máy PS4.</p>
           </div>
         </div>
-        <div class="step-col">
+        <div class="step-col s2">
           <div class="step-card">
-            <span class="step-num">Bước 2</span>
-            <h3>Chờ tự động chạy</h3>
-            <p>Giữ nguyên màn hình trong vài giây để hệ thống nạp GoldHEN.</p>
+            <span class="step-num">STEP_02</span>
+            <h3>Chờ hệ thống nạp</h3>
+            <p>Giữ nguyên màn hình vài giây để WebKit &amp; Kernel tự động chạy GoldHEN.</p>
           </div>
         </div>
-        <div class="step-col">
+        <div class="step-col s3">
           <div class="step-card">
-            <span class="step-num">Bước 3</span>
+            <span class="step-num">STEP_03</span>
             <h3>Nhấn (PS) để thoát</h3>
-            <p>Khi hiện thông báo đã tải GoldHEN, nhấn nút (PS) để quay về màn hình chính.</p>
+            <p>Khi hiện thông báo đã tải GoldHEN, nhấn nút (PS) để ra màn hình chính.</p>
           </div>
         </div>
       </div>
 
       <div class="actions">
-        <button type="button" class="btn" onclick="location.reload()">Tải lại / Chạy lại</button>
+        <button type="button" class="btn" onclick="location.reload()">↻ Tải lại / Chạy lại</button>
       </div>
     </section>
 
     <div id="console" hidden></div>
 
-    <footer>Hiệp PS - <span>0982440044</span> - Mua bán trao đổi PlayStation</footer>
+    <footer>
+      <span class="tag">HIỆP PS</span> - <span class="phone">0982440044</span> - Mua bán trao đổi PlayStation
+    </footer>
   </main>
 
   <script src="src/main.js" defer></script>
