@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS4 Jailbreak Host - GoldHEN</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #eef3f9;
+    color: #0f172a;
+    font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 20px;
+  }
+
+  .host-shell {
+    width: 100%;
+    max-width: 920px;
+    background: #ffffff;
+    border: 1px solid #d5e0ee;
+    border-top: 6px solid #0057c8;
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    padding: 32px 34px 26px;
+    text-align: center;
+  }
+
+  /* ================= HEADER ================= */
+  #Header {
+    margin-bottom: 22px;
+  }
+
+  .brand-tag {
+    display: inline-block;
+    padding: 4px 14px;
+    margin-bottom: 10px;
+    border-radius: 999px;
+    background: #e6f0ff;
+    color: #0047a8;
+    border: 1px solid #bfd7ff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  #Header h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
+
+  #Header p {
+    margin: 6px 0 0;
+    font-size: 18px;
+    color: #475569;
+  }
+
+  /* ================= FIRMWARE BAR ================= */
+  .info-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin: 0 -6px 20px;
+  }
+
+  .pill {
+    margin: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .pill.ok {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #065f46;
+  }
+
+  .pill.bad {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #991b1b;
+  }
+
+  /* ================= MAIN STATUS ================= */
+  #main-content {
+    width: 100%;
+  }
+
+  #msgs {
+    width: 100%;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.35;
+    padding: 22px 24px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    color: #0f172a;
+    margin-bottom: 14px;
+  }
+
+  #msgs.ok {
+    background: #ecfdf5;
+    border-color: #10b981;
+    color: #065f46;
+  }
+
+  #msgs.bad {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #991b1b;
+  }
+
+  #liveLog {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    border: 1px solid #dbe4f0;
+    font: 16px/1.4 monospace;
+    color: #0369a1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 22px;
+  }
+
+  /* ================= 3-STEP TV GUIDE ================= */
+  .guide-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .steps-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -8px 18px;
+    text-align: left;
+  }
+
+  .step-col {
+    width: 33.3333%;
+    padding: 0 8px;
+    margin-bottom: 12px;
+  }
+
+  .step-card {
+    height: 100%;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+
+  .step-num {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    background: #0057c8;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .step-card h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .step-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #475569;
+  }
+
+  /* ================= ACTION BUTTONS ================= */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .btn {
+    display: inline-block;
+    margin: 6px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: 2px solid #0057c8;
+    background: #0057c8;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .btn:hover,
+  .btn:focus {
+    outline: none;
+    background: #00439c;
+    border-color: #00439c;
+  }
+
+  .btn-secondary {
+    background: #ffffff;
+    color: #1e293b;
+    border-color: #cbd5e1;
+  }
+
+  .btn-secondary:hover,
+  .btn-secondary:focus {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+  }
+
+  /* ================= FOOTER ================= */
+  footer {
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  @media (max-width: 720px) {
+    .host-shell {
+      padding: 22px 18px;
+    }
+
+    #Header h1 {
+      font-size: 28px;
+    }
+
+    #msgs {
+      font-size: 22px;
+      padding: 18px 16px;
+    }
+
+    .step-col {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <main class="host-shell">
+    <header id="Header">
+      <div class="brand-tag">PS4 WebKit &amp; Kernel Host</div>
+      <h1>PS4 Jailbreak Host</h1>
+      <p>Tự động kích hoạt GoldHEN cho PS4 Firmware 9.00 – 14.02</p>
+    </header>
+
+    <div class="info-bar">
+      <div id="fw-badge" class="pill">Đang kiểm tra thiết bị &amp; Firmware...</div>
+      <div class="pill">Hỗ trợ: FW 9.00 – 14.02</div>
+    </div>
+
+    <section id="main-content">
+      <div id="msgs" role="status" aria-live="polite">Đang khởi động WebKit...</div>
+      <div id="liveLog">[+] Đang chuẩn bị môi trường...</div>
+
+      <h2 class="guide-title">Hướng dẫn sử dụng trên PS4</h2>
+      <div class="steps-row">
+        <div class="step-col">
+          <div class="step-card">
+            <span class="step-num">Bước 1</span>
+            <h3>Mở trình duyệt PS4</h3>
+            <p>Vào trình duyệt web trên PS4 và mở đúng đường dẫn host này.</p>
+          </div>
+        </div>
+        <div class="step-col">
+          <div class="step-card">
+            <span class="step-num">Bước 2</span>
+            <h3>Chờ tự động chạy</h3>
+            <p>Giữ nguyên màn hình trong vài giây để hệ thống nạp GoldHEN.</p>
+          </div>
+        </div>
+        <div class="step-col">
+          <div class="step-card">
+            <span class="step-num">Bước 3</span>
+            <h3>Nhấn (PS) để thoát</h3>
+            <p>Khi hiện thông báo đã tải GoldHEN, nhấn nút (PS) để quay về màn hình chính.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" onclick="location.reload()">Tải lại / Chạy lại</button>
+      </div>
+    </section>
+
+    <div id="console" hidden></div>
+
+    <footer>Giao diện tùy biến sáng gọn cho TV PS4 • Dựa trên slopkit</footer>
+  </main>
+
+  <script src="src/main.js" defer></script>
+</body>
+</html>
