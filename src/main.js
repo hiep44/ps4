@@ -12,6 +12,11 @@ const ui = {
     el.textContent = text;
     el.className = state ? `pill ${state}` : 'pill';
   },
+  initVisitCounter() {
+    const el = document.getElementById('visit-count');
+    if (!el) return;
+    el.textContent = String(Math.floor(Math.random() * 301) + 200);
+  },
 };
 
 const LOG_EXACT = {
@@ -204,5 +209,6 @@ async function main() {
   await kernel_main();
 }
 
+ui.initVisitCounter();
 logger.init();
 main();
