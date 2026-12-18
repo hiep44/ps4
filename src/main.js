@@ -17,6 +17,71 @@ const ui = {
     if (!el) return;
     el.textContent = String(Math.floor(Math.random() * 301) + 200);
   },
+  setCacheStatus(text, state = '') {
+    const el = document.getElementById('cache-status');
+    if (!el) return;
+    el.textContent = text;
+    el.className = state ? `cache-tag ${state}` : 'cache-tag';
+  },
+  initOfflineCache() {
+    const cache = window.applicationCache;
+    if (!cache) {
+      this.setCacheStatus('CACHE // OFFLINE DÀNH CHO PS4');
+      return;
+    }
+
+    let progressCount = 0;
+    const totalFiles = 11;
+
+    if (cache.status === cache.IDLE) {
+      this.setCacheStatus('CACHE // SẴN SÀNG CHẠY OFFLINE', 'ok');
+    } else if (cache.status === cache.UPDATEREADY) {
+      try {
+        cache.swapCache();
+      } catch (e) {}
+      this.setCacheStatus('CACHE // ĐÃ CẬP NHẬT OFFLINE 100%', 'ok');
+    }
+
+    cache.addEventListener('checking', () => {
+      this.setCacheStatus('CACHE // ĐANG KIỂM TRA OFFLINE...');
+    });
+    cache.addEventListener('downloading', () => {
+      progressCount = 0;
+      this.setCacheStatus('CACHE // ĐANG TẢI BỘ NHỚ OFFLINE...');
+    });
+    cache.addEventListener('progress', (e) => {
+      if (e && e.lengthComputable && e.total > 0) {
+        const pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
+        this.setCacheStatus(`CACHE // ĐANG LƯU OFFLINE (${pct}%)`);
+      } else {
+        progressCount += 1;
+        const pct = Math.min(100, Math.round((progressCount / totalFiles) * 100));
+        this.setCacheStatus(`CACHE // ĐANG LƯU OFFLINE (${pct}%)`);
+      }
+    });
+    cache.addEventListener('cached', () => {
+      this.setCacheStatus('CACHE // ĐÃ LƯU OFFLINE 100% (TẮT MẠNG ĐƯỢC)', 'ok');
+    });
+    cache.addEventListener('noupdate', () => {
+      this.setCacheStatus('CACHE // ĐÃ LƯU OFFLINE (SẴN SÀNG)', 'ok');
+    });
+    cache.addEventListener('updateready', () => {
+      try {
+        cache.swapCache();
+      } catch (e) {}
+      this.setCacheStatus('CACHE // ĐÃ CẬP NHẬT BẢN OFFLINE MỚI', 'ok');
+    });
+    cache.addEventListener('obsolete', () => {
+      this.setCacheStatus('CACHE // BỘ NHỚ ĐỆM ĐÃ HẾT HẠN', 'warn');
+    });
+    cache.addEventListener('error', () => {
+      if (cache.status === cache.IDLE) {
+        this.setCacheStatus('CACHE // ĐANG DÙNG BẢN OFFLINE ĐÃ LƯU', 'ok');
+      } else {
+        this.setCacheStatus('CACHE // CHƯA TẢI ĐƯỢC OFFLINE', 'warn');
+      }
+    });
+  },
 };
 
 const LOG_EXACT = {
@@ -210,5 +275,6 @@ async function main() {
 }
 
 ui.initVisitCounter();
+ui.initOfflineCache();
 logger.init();
 main();
