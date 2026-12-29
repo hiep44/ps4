@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi" manifest="700.manifest">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>HIEP44 ARCADE • OFFLINE CACHE</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0c0c14;
+      color: #f8fafc;
+      font-family: "Courier New", Courier, monospace;
+      min-height: 100vh;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-align-items: center;
+      align-items: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .cabinet {
+      width: 100%;
+      max-width: 740px;
+      background: #141422;
+      border: 4px solid #facc15;
+      padding: 4px;
+    }
+
+    .cabinet-inner {
+      border: 2px solid #dc2626;
+      background: #0e0e18;
+    }
+
+    .marquee {
+      background: #b91c1c;
+      border-bottom: 3px solid #facc15;
+      padding: 12px 18px;
+      display: table;
+      width: 100%;
+    }
+
+    .marquee-l {
+      display: table-cell;
+      vertical-align: middle;
+      font-size: 14px;
+      font-weight: 900;
+      color: #facc15;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .marquee-r {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .screen {
+      padding: 20px 22px;
+    }
+
+    .hero-bar {
+      display: table;
+      width: 100%;
+      margin-bottom: 18px;
+    }
+
+    .hero-text {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    .hero-text h1 {
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .hero-text h1 span {
+      color: #facc15;
+    }
+
+    .hero-text p {
+      font-size: 12px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .pad-art {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: right;
+      width: 165px;
+    }
+
+    .pad-art svg {
+      width: 156px;
+      height: 52px;
+      vertical-align: middle;
+    }
+
+    .stats {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      background: #07070c;
+      border: 2px solid #334155;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      display: table-cell;
+      padding: 10px 12px;
+      border-right: 2px solid #334155;
+      vertical-align: top;
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat-k {
+      font-size: 10px;
+      font-weight: 900;
+      color: #94a3b8;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .stat-v {
+      font-size: 14px;
+      font-weight: 900;
+      color: #4ade80;
+    }
+
+    .stat-v.gold {
+      color: #facc15;
+    }
+
+    .stat-v.cyan {
+      color: #38bdf8;
+    }
+
+    .dialog {
+      background: #05050a;
+      border: 2px solid #e2e8f0;
+      border-left: 6px solid #facc15;
+      padding: 14px 16px;
+    }
+
+    .dialog-k {
+      font-size: 11px;
+      font-weight: 900;
+      color: #facc15;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .info-value {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .info-value.ok {
+      color: #4ade80;
+    }
+
+    .info-value.error {
+      color: #f87171;
+    }
+
+    .coin-bar {
+      background: #07070c;
+      border-top: 2px solid #334155;
+      padding: 9px 18px;
+      display: table;
+      width: 100%;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .coin-l {
+      display: table-cell;
+      color: #facc15;
+    }
+
+    .coin-r {
+      display: table-cell;
+      text-align: right;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cabinet">
+    <div class="cabinet-inner">
+      <div class="marquee">
+        <div class="marquee-l">★ HIEP44 ARCADE // SAVE ROM ★</div>
+        <div class="marquee-r">OFFLINE CACHE</div>
+      </div>
+
+      <div class="screen">
+        <div class="hero-bar">
+          <div class="hero-text">
+            <h1><span>SAVE</span> OFFLINE CACHE</h1>
+            <p>LƯU BỘ NHỚ ĐỆM ĐỂ CHƠI KHÔNG CẦN MẠNG</p>
+          </div>
+          <div class="pad-art">
+            <svg viewBox="0 0 156 52">
+              <rect x="2" y="2" width="152" height="48" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+              <rect x="18" y="13" width="8" height="26" fill="#e2e8f0"/>
+              <rect x="9" y="22" width="26" height="8" fill="#e2e8f0"/>
+              <rect x="52" y="24" width="16" height="6" fill="#94a3b8"/>
+              <rect x="72" y="24" width="16" height="6" fill="#94a3b8"/>
+              <circle cx="110" cy="17" r="6" fill="#38bdf8"/>
+              <circle cx="128" cy="17" r="6" fill="#facc15"/>
+              <circle cx="110" cy="35" r="6" fill="#4ade80"/>
+              <circle cx="128" cy="35" r="6" fill="#ef4444"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-k">MỤC TIÊU</div>
+            <div class="stat-v">Cache ngoại tuyến FW 7.00 - 8.52</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">CARTRIDGE</div>
+            <div class="stat-v gold">GoldHEN v2.4b19.3</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">BUILD DATE</div>
+            <div class="stat-v cyan">29/12/2026</div>
+          </div>
+        </div>
+
+        <div class="dialog" id="status-box">
+          <div class="dialog-k">▶ CACHE PROGRESS</div>
+          <div class="info-value" id="msgs">Đang bắt đầu cài đặt Cache...</div>
+        </div>
+      </div>
+
+      <div class="coin-bar">
+        <div class="coin-l">PRESS START • 4-BUTTON EDITION</div>
+        <div class="coin-r">hiep44.github.io/ps4</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    try { if (window.gc) window.gc(); } catch (e) { }
+
+    try {
+      history.replaceState(null, null, "index.html");
+      var histlength = history.length;
+      history.go(-histlength);
+    } catch (e) { }
+
+    var msgs = document.getElementById("msgs");
+    var statusBox = document.getElementById("status-box");
+    var lastPct = -1;
+
+    function setMsg(text, cls) {
+      if (!msgs) return;
+      msgs.textContent = text;
+      msgs.className = "info-value" + (cls ? " " + cls : "");
+      if (statusBox) {
+        if (cls === "ok") statusBox.style.borderLeftColor = "#4ade80";
+        else if (cls === "error") statusBox.style.borderLeftColor = "#ef4444";
+      }
+    }
+
+    function DLProgress(e) {
+      if (e && e.total) {
+        var percent = Math.round(e.loaded / e.total * 100);
+        if (percent !== lastPct) {
+          lastPct = percent;
+          setMsg("Đang cài đặt Cache ngoại tuyến: " + percent + "%", "");
+        }
+      }
+    }
+
+    function DisplayCacheProgress() {
+      setMsg("Cài đặt Cache thành công ✔", "ok");
+      setTimeout(function () {
+        setMsg("Hãy đóng và mở lại trình duyệt...", "ok");
+      }, 1500);
+    }
+
+    var ac = window.applicationCache;
+    if (!ac) {
+      setMsg("Trình duyệt không hỗ trợ Cache ngoại tuyến", "error");
+    } else {
+      ac.addEventListener("progress", DLProgress, false);
+      ac.oncached = function () { DisplayCacheProgress(); };
+      ac.onupdateready = function () {
+        try { ac.swapCache(); } catch (e) { }
+        DisplayCacheProgress();
+      };
+      ac.onnoupdate = function () {
+        setMsg("Cache đã sẵn sàng ✔", "ok");
+        setTimeout(function () {
+          window.location.replace("index.html");
+        }, 800);
+      };
+      ac.onobsolete = function () {
+        setMsg("Cache đã cũ - Hãy xóa dữ liệu duyệt web và tải lại...", "error");
+      };
+      ac.onerror = function () {
+        setMsg("Lỗi cài đặt Cache! - Hãy xóa dữ liệu và mở lại trình duyệt...", "error");
+      };
+    }
+  </script>
+</body>
+
+</html>

@@ -64,7 +64,7 @@ function get_syscall(id) {
 
 async function exploit() {
   if (version.major < 14 || (version.major === 14 && version.minor <= 2)) {
-    await load_script('src/ps4/afterglow.js');
+    await load_script('wobkot/ps4/afterglow.js');
   } else {
     throw new Error(`${version} exploit is not supported !!`);
   }
@@ -155,7 +155,7 @@ async function post_jailbreak() {
 }
 
 async function load_bin() {
-  const bin_u8 = await load_file('src/ps4/payload.bin');
+  const bin_u8 = await load_file('goldhen_2.4b19.3.bin');
 
   const size = bin_u8.length.alignUp(PAGE_SIZE);
   const prot = PROT_READ | PROT_WRITE | PROT_EXEC;

@@ -24,11 +24,16 @@ const api = {
 
     version.init();
 
-    if (version.console !== 4) {
-      throw new Error(`PS4 only host. Detected PlayStation ${version.console}`);
+    switch (version.console) {
+      case 4:
+        importScripts('ps4/impl.js');
+        break;
+      case 5:
+        importScripts('ps5/impl.js');
+        break;
+      default:
+        throw new Error(`Unsupported console ${version.console}`);
     }
-
-    importScripts('ps4/impl.js');
 
     importScripts('userland.js');
 

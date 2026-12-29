@@ -77,8 +77,6 @@ fn.mprotect = new NativeFunction(0x4a, 'number');
 fn.madvise = new NativeFunction(0x4b, 'number');
 fn.fcntl = new NativeFunction(0x5c, 'number');
 fn.socket = new NativeFunction(0x61, 'number');
-fn.connect = new NativeFunction(0x62, 'number');
-fn.getuid = new NativeFunction(0x18, 'number');
 fn.socketpair = new NativeFunction(0x87, 'number');
 fn.setsockopt = new NativeFunction(0x69, 'number');
 fn.getsockopt = new NativeFunction(0x76, 'number');
@@ -478,26 +476,6 @@ function name2oid(name) {
   return mib;
 }
 
-function oidfmt(oid) {
-  if (oid.length === 0) {
-    throw new Error('Empty oid !!');
-  }
-
-  const oid2kind = new Uint32Array([0, 4, ...oid]); // sysctl.oidfmt
-  const out = new Uint32Array(2);
-
-  const out_len = mem.alloc(8);
-  arw.view(out_len).setUint32(0, out.byteLength, true);
-
-  logger.debug(oid2kind.hex());
-
-  if (fn.sysctl.invoke(oid2kind.buffer.data(), oid2kind.length, out.buffer.data(), out_len, 0, 0) === -1) {
-    throw new SyscallError('Unable to sysctl !!');
-  }
-
-  return { kind: out[0], fmt: String.fromCharCode(out[1]) };
-}
-
 function kview(addr) {
   if (kv === undefined) {
     throw new Error('Empty kv !!');
@@ -642,46 +620,37 @@ function jailbreak() {
 async function kernel_main() {
   logger.info('===KERNEL===');
 
-  // Check the current WebKit process credentials before starting the exploit.
-  // FreeBSD syscall 24 (0x18) is getuid().
-  let currentUid = -1;
   try {
-    currentUid = fn.getuid.invoke();
-  } catch (error) {
-    logger.debug(`getuid check failed; continuing normal exploit flow: ${error.message || error}`);
-  }
+    // Already jailbroken? (kernel still patched after prior success)
+    try {
+      const su = fn.setuid.invoke(0);
+      if (su === 0) {
+        logger.info('Already jailbroken -- skip exploit');
+        if (typeof hostAlready === 'function') hostAlready();
+        return;
+      }
+    } catch (eProbe) {}
 
-  if (currentUid === 0) {
-    logger.info('System is already jailbroken (uid 0). Skipping kernel exploit.');
-    if (typeof msgs !== 'undefined' && msgs) {
-      msgs.textContent = 'Máy đã được Jailbreak sẵn! Nhấn nút (PS) để thoát.';
-      msgs.className = 'ok';
-      msgs.style.color = '';
+    await exploit();
+
+    find_all_proc();
+								   
+				
+
+    // Avoid reapplying if already done
+    if (fn.setuid.invoke(0) === -1) {
+      jailbreak();
+
+      await post_jailbreak();
     }
+
     logger.info('===END===');
-    return;
+    if (typeof hostOk === 'function') hostOk();
+  } catch (e) {
+    logger.error((e && e.message) || String(e));
+    if (typeof hostFail === 'function') hostFail();
+    throw e;
   }
-
-  logger.info(`Current UID is ${currentUid}. Starting kernel exploit.`);
-  await exploit();
-
-  find_all_proc();
-
-  // Keep the original post-exploit privilege check and jailbreak path unchanged.
-  if (fn.setuid.invoke(0) === -1) {
-    jailbreak();
-
-    notify('Jailbreak thanh cong! GoldHEN da san sang');
-
-    await post_jailbreak();
-  }
-
-  if (typeof msgs !== 'undefined' && msgs) {
-    msgs.textContent = 'Đã tải GoldHEN thành công! Nhấn nút (PS) để thoát.';
-    msgs.className = 'ok';
-    msgs.style.color = '';
-  }
-  logger.info('===END===');
 }
 //#endregion
 //#region Structs
