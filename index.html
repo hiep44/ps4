@@ -4,305 +4,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>HIEP44 ARCADE • PS4 4-NUT RETRO</title>
+  <title>HIEP44 ARCADE • PS4 RETRO</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     body {
-      background: #0c0c14 url("bg.jpg") center center / cover no-repeat;
-      color: #f8fafc;
+      background-color: #0c0c14;
+      color: #ffffff;
       font-family: "Courier New", Courier, monospace;
       min-height: 100vh;
-      display: -webkit-flex;
       display: flex;
-      -webkit-flex-direction: column;
       flex-direction: column;
-      -webkit-justify-content: center;
       justify-content: center;
-      -webkit-align-items: center;
       align-items: center;
       padding: 20px;
       overflow: hidden;
     }
 
-    .cabinet {
+    .container {
       width: 100%;
-      max-width: 740px;
-      background: rgba(20, 20, 34, 0.70);
+      max-width: 650px;
+      background: #141422;
       border: 4px solid #facc15;
-      padding: 4px;
-    }
-
-    .cabinet-inner {
-      border: 2px solid #dc2626;
-      background: rgba(14, 14, 24, 0.68);
-    }
-
-    .marquee {
-      background: rgba(185, 28, 28, 0.84);
-      border-bottom: 3px solid #facc15;
-      padding: 12px 18px;
-      display: table;
-      width: 100%;
-    }
-
-    .marquee-l {
-      display: table-cell;
-      vertical-align: middle;
-      font-size: 14px;
-      font-weight: 900;
-      color: #facc15;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .marquee-r {
-      display: table-cell;
-      vertical-align: middle;
-      text-align: right;
-      font-size: 12px;
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: 1px;
-    }
-
-    .screen {
-      padding: 20px 22px;
-    }
-
-    .hero-bar {
-      display: table;
-      width: 100%;
-      margin-bottom: 18px;
-    }
-
-    .hero-text {
-      display: table-cell;
-      vertical-align: middle;
-    }
-
-    .hero-text h1 {
-      font-size: 24px;
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .hero-text h1 span {
-      color: #facc15;
-    }
-
-    .hero-text p {
-      font-size: 12px;
-      font-weight: 700;
-      color: #38bdf8;
-    }
-
-    .pad-art {
-      display: table-cell;
-      vertical-align: middle;
-      text-align: right;
-      width: 165px;
-    }
-
-    .pad-art svg {
-      width: 156px;
-      height: 52px;
-      vertical-align: middle;
-    }
-
-    .stats {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      background: rgba(7, 7, 12, 0.72);
-      border: 2px solid #334155;
-      margin-bottom: 14px;
-    }
-
-    .stat {
-      display: table-cell;
-      padding: 10px 12px;
-      border-right: 2px solid #334155;
-      vertical-align: top;
-    }
-
-    .stat:last-child {
-      border-right: none;
-    }
-
-    .stat-k {
-      font-size: 10px;
-      font-weight: 900;
-      color: #94a3b8;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .stat-v {
-      font-size: 14px;
-      font-weight: 900;
-      color: #4ade80;
-    }
-
-    .stat-v.gold {
-      color: #facc15;
-    }
-
-    .stat-v.cyan {
-      color: #38bdf8;
-    }
-
-    .stat-v.error {
-      color: #f87171;
-    }
-
-    .stages {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      margin-bottom: 14px;
-    }
-
-    .stage {
-      display: table-cell;
-      padding: 8px 6px;
-      background: rgba(7, 7, 12, 0.72);
-      border: 2px solid #334155;
+      padding: 18px;
       text-align: center;
-      font-size: 11px;
-      font-weight: 900;
-      color: #64748b;
     }
 
-    .stage.active {
-      background: #1e1b4b;
-      border-color: #facc15;
+    .header {
+      background: #b91c1c;
+      border: 2px solid #facc15;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
       color: #facc15;
-    }
-
-    .stage.done {
-      background: #052e16;
-      border-color: #4ade80;
-      color: #4ade80;
-    }
-
-    .dialog {
-      background: rgba(5, 5, 10, 0.78);
-      border: 2px solid #e2e8f0;
-      border-left: 6px solid #facc15;
-      padding: 14px 16px;
-    }
-
-    .dialog-k {
-      font-size: 11px;
+      font-size: 22px;
       font-weight: 900;
-      color: #facc15;
       letter-spacing: 1px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .header p {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .info-card {
+      background: #07070c;
+      border: 2px solid #334155;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .info-label {
+      color: #94a3b8;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .info-value {
-      font-size: 15px;
       font-weight: 900;
-      color: #ffffff;
-      line-height: 1.4;
+      font-size: 15px;
+      color: #4ade80;
+      text-align: right;
+    }
+
+    .info-value.gold {
+      color: #facc15;
     }
 
     .info-value.error {
       color: #f87171;
     }
-
-    .coin-bar {
-      background: rgba(7, 7, 12, 0.72);
-      border-top: 2px solid #334155;
-      padding: 9px 18px;
-      display: table;
-      width: 100%;
-      font-size: 11px;
-      font-weight: 900;
-    }
-
-    .coin-l {
-      display: table-cell;
-      color: #facc15;
-    }
-
-    .coin-r {
-      display: table-cell;
-      text-align: right;
-      color: #38bdf8;
-    }
   </style>
 </head>
 
 <body>
-  <div class="cabinet">
-    <div class="cabinet-inner">
-      <div class="marquee">
-        <div class="marquee-l">★ HIEP44 ARCADE // 1UP ★</div>
-        <div class="marquee-r">CREDIT: 99 • FREE PLAY</div>
-      </div>
+  <div class="container">
+    <div class="header">
+      <h1>★ HIEP44 ARCADE • 4-NUT ★</h1>
+      <p>PS4 RETRO JAILBREAK • FW [5.05] 7.00 - 14.02</p>
+    </div>
 
-      <div class="screen">
-        <div class="hero-bar">
-          <div class="hero-text">
-            <h1>PS4 <span>RETRO</span> JAILBREAK</h1>
-            <p>AUTO EXPLOIT • FW 5.05 &amp; 7.00 – 14.02</p>
-          </div>
-          <div class="pad-art">
-            <svg viewBox="0 0 156 52">
-              <rect x="2" y="2" width="152" height="48" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
-              <rect x="18" y="13" width="8" height="26" fill="#e2e8f0"/>
-              <rect x="9" y="22" width="26" height="8" fill="#e2e8f0"/>
-              <rect x="52" y="24" width="16" height="6" fill="#94a3b8"/>
-              <rect x="72" y="24" width="16" height="6" fill="#94a3b8"/>
-              <circle cx="110" cy="17" r="6" fill="#38bdf8"/>
-              <circle cx="128" cy="17" r="6" fill="#facc15"/>
-              <circle cx="110" cy="35" r="6" fill="#4ade80"/>
-              <circle cx="128" cy="35" r="6" fill="#ef4444"/>
-            </svg>
-          </div>
-        </div>
+    <div class="info-card">
+      <div class="info-label">PLAYER 1 (FW)</div>
+      <div class="info-value" id="fw-val">Đang kiểm tra...</div>
+    </div>
 
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-k">PLAYER 1 (FW)</div>
-            <div class="stat-v" id="fw-val">Đang kiểm tra...</div>
-          </div>
-          <div class="stat">
-            <div class="stat-k">CARTRIDGE</div>
-            <div class="stat-v gold">GoldHEN v2.4b19.3</div>
-          </div>
-          <div class="stat">
-            <div class="stat-k">BUILD DATE</div>
-            <div class="stat-v cyan">29/12/2026</div>
-          </div>
-        </div>
+    <div class="info-card">
+      <div class="info-label">CARTRIDGE</div>
+      <div class="info-value gold">GoldHEN v2.4b19.3</div>
+    </div>
 
-        <div class="stages">
-          <div class="stage active" id="st-1">[1] CHECK FW</div>
-          <div class="stage" id="st-2">[2] LOAD ROM</div>
-          <div class="stage" id="st-3">[3] START HEN</div>
-        </div>
+    <div class="info-card">
+      <div class="info-label">BUILD DATE</div>
+      <div class="info-value">30/12/2026</div>
+    </div>
 
-        <div class="dialog" id="status-box">
-          <div class="dialog-k">▶ SYSTEM MESSAGE</div>
-          <div class="info-value" id="msgs">Đang tải GoldHEN v2.4b19.3... Vui lòng chờ</div>
-        </div>
-      </div>
-
-      <div class="coin-bar">
-        <div class="coin-l">PRESS START • 4-BUTTON EDITION</div>
-        <div class="coin-r">hiep44.github.io/ps4</div>
-      </div>
+    <div class="info-card">
+      <div class="info-label">SYSTEM</div>
+      <div class="info-value" id="msgs">Đang tải GoldHEN v2.4b19.3... Vui lòng chờ</div>
     </div>
   </div>
 
@@ -317,62 +133,20 @@
 
     var msgs = document.getElementById("msgs");
     var fwVal = document.getElementById("fw-val");
-    var statusBox = document.getElementById("status-box");
-    var st1 = document.getElementById("st-1");
-    var st2 = document.getElementById("st-2");
-    var st3 = document.getElementById("st-3");
-
-    function setErrBox() {
-      if (statusBox) statusBox.style.borderLeftColor = "#ef4444";
-    }
 
     function onScriptError() {
-      setErrBox();
       msgs.className = "info-value error";
       msgs.textContent = "Không tìm thấy nội dung! - Xóa dữ liệu duyệt web và cài lại Cache...";
     }
 
     function showUnsupported() {
-      setErrBox();
-      fwVal.className = "stat-v error";
+      fwVal.className = "info-value error";
       msgs.className = "info-value error";
       msgs.textContent = "Firmware không được hỗ trợ: " + fwVersion;
     }
 
-    function loadExploit() {
-      try { if (window.gc) window.gc(); } catch (e) { }
-      if (st1) st1.className = "stage done";
-      if (st2) st2.className = "stage active";
-
-      var script = null;
-      if (fwNum == 5.05 || fwNum == 5.07) {
-        script = document.createElement("script");
-        script.src = "505/exploit.js";
-      } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-        script = document.createElement("script");
-        script.type = "module";
-        script.src = "700/alert.js";
-      } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-        script = document.createElement("script");
-        script.src = "wobkot/main.js";
-      } else {
-        showUnsupported();
-        return;
-      }
-
-      if (script) {
-        script.onload = function () {
-          if (st2) st2.className = "stage done";
-          if (st3) st3.className = "stage active";
-        };
-        script.onerror = onScriptError;
-        document.head.appendChild(script);
-      }
-    }
-
     if (!isPS4) {
-      setErrBox();
-      fwVal.className = "stat-v error";
+      fwVal.className = "info-value error";
       fwVal.textContent = "Không phải PS4";
       msgs.className = "info-value error";
       msgs.textContent = "Chỉ hỗ trợ máy PS4 FW 5.05 đến 14.02";
@@ -390,7 +164,25 @@
           showUnsupported();
         }
       } else {
-        setTimeout(loadExploit, 150);
+        var script = null;
+        if (fwNum == 5.05 || fwNum == 5.07) {
+          script = document.createElement("script");
+          script.src = "505/exploit.js";
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+          script = document.createElement("script");
+          script.type = "module";
+          script.src = "700/alert.js";
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+          script = document.createElement("script");
+          script.src = "wobkot/main.js";
+        } else {
+          showUnsupported();
+        }
+
+        if (script) {
+          script.onerror = onScriptError;
+          document.head.appendChild(script);
+        }
       }
     }
   </script>
