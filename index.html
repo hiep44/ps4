@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>HIEP44 ARCADE • PS4 RETRO</title>
+  <title>HIEP44 ARCADE • PS4 4-NUT</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,7 +15,7 @@
     }
 
     body {
-      background-color: #0c0c14;
+      background-color: #090910;
       color: #ffffff;
       font-family: "Courier New", Courier, monospace;
       min-height: 100vh;
@@ -27,98 +27,172 @@
       overflow: hidden;
     }
 
-    .container {
+    .cabinet {
       width: 100%;
       max-width: 650px;
-      background: #141422;
+      background: #12121f;
       border: 4px solid #facc15;
-      padding: 18px;
-      text-align: center;
+      padding: 4px;
     }
 
-    .header {
-      background: #b91c1c;
+    .inner {
+      border: 2px solid #dc2626;
+      background: #0b0b14;
+      padding: 18px 20px;
+    }
+
+    .marquee {
+      background: #991b1b;
       border: 2px solid #facc15;
-      padding: 12px 16px;
+      padding: 10px 14px;
       margin-bottom: 16px;
-    }
-
-    .header h1 {
-      color: #facc15;
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-
-    .header p {
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .info-card {
-      background: #07070c;
-      border: 2px solid #334155;
-      padding: 13px 16px;
-      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .info-label {
-      color: #94a3b8;
+    .marquee-title {
+      color: #facc15;
+      font-size: 14px;
       font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .btns {
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .b-a { color: #38bdf8; }
+    .b-b { color: #facc15; }
+    .b-x { color: #4ade80; }
+    .b-y { color: #f87171; }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .fw-big {
+      font-size: 24px;
+      font-weight: 900;
+      color: #4ade80;
+    }
+
+    .fw-big.error {
+      color: #f87171;
+      font-size: 19px;
+    }
+
+    .specs {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .spec {
+      width: 48.5%;
+      background: #06060b;
+      border: 2px solid #334155;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .spec-k {
+      font-size: 10px;
+      font-weight: 900;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .spec-v {
       font-size: 13px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      white-space: nowrap;
+      font-weight: 900;
+      color: #38bdf8;
+    }
+
+    .spec-v.gold {
+      color: #facc15;
+    }
+
+    .dialog {
+      background: #050508;
+      border: 2px solid #e2e8f0;
+      border-left: 6px solid #facc15;
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    .dialog-k {
+      font-size: 10px;
+      font-weight: 900;
+      color: #facc15;
+      margin-bottom: 4px;
     }
 
     .info-value {
       font-weight: 900;
-      font-size: 15px;
-      color: #4ade80;
-      text-align: right;
-    }
-
-    .info-value.gold {
-      color: #facc15;
+      font-size: 14px;
+      color: #ffffff;
     }
 
     .info-value.error {
       color: #f87171;
     }
+
+    .foot {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #94a3b8;
+    }
   </style>
 </head>
 
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>★ HIEP44 ARCADE • 4-NUT ★</h1>
-      <p>PS4 RETRO JAILBREAK • FW [5.05] 7.00 - 14.02</p>
-    </div>
+  <div class="cabinet">
+    <div class="inner">
+      <div class="marquee">
+        <div class="marquee-title">★ HIEP44 ARCADE // 1UP ★</div>
+        <div class="btns">
+          <span class="b-a">[A]</span>
+          <span class="b-b">[B]</span>
+          <span class="b-x">[X]</span>
+          <span class="b-y">[Y]</span>
+        </div>
+      </div>
 
-    <div class="info-card">
-      <div class="info-label">PLAYER 1 (FW)</div>
-      <div class="info-value" id="fw-val">Đang kiểm tra...</div>
-    </div>
+      <div class="hero">
+        <h1>PS4 RETRO JAILBREAK</h1>
+        <div class="fw-big" id="fw-val">Đang kiểm tra...</div>
+      </div>
 
-    <div class="info-card">
-      <div class="info-label">CARTRIDGE</div>
-      <div class="info-value gold">GoldHEN v2.4b19.3</div>
-    </div>
+      <div class="specs">
+        <div class="spec">
+          <div class="spec-k">CARTRIDGE</div>
+          <div class="spec-v gold">GoldHEN v2.4b19.3</div>
+        </div>
+        <div class="spec">
+          <div class="spec-k">SUPPORTED FW</div>
+          <div class="spec-v">5.05 &amp; 7.00 – 14.02</div>
+        </div>
+      </div>
 
-    <div class="info-card">
-      <div class="info-label">BUILD DATE</div>
-      <div class="info-value">30/12/2026</div>
-    </div>
+      <div class="dialog">
+        <div class="dialog-k">▶ SYSTEM MESSAGE</div>
+        <div class="info-value" id="msgs">Đang tải GoldHEN v2.4b19.3... Vui lòng chờ</div>
+      </div>
 
-    <div class="info-card">
-      <div class="info-label">SYSTEM</div>
-      <div class="info-value" id="msgs">Đang tải GoldHEN v2.4b19.3... Vui lòng chờ</div>
+      <div class="foot">INSERT COIN [FREE PLAY] • hiep44.github.io/ps4</div>
     </div>
   </div>
 
@@ -140,13 +214,13 @@
     }
 
     function showUnsupported() {
-      fwVal.className = "info-value error";
+      fwVal.className = "fw-big error";
       msgs.className = "info-value error";
       msgs.textContent = "Firmware không được hỗ trợ: " + fwVersion;
     }
 
     if (!isPS4) {
-      fwVal.className = "info-value error";
+      fwVal.className = "fw-big error";
       fwVal.textContent = "Không phải PS4";
       msgs.className = "info-value error";
       msgs.textContent = "Chỉ hỗ trợ máy PS4 FW 5.05 đến 14.02";
